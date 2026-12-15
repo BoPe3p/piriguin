@@ -165,7 +165,7 @@ export default function Sar({ id }: { id: number }) {
         <nav className="ps-barra">
           <Logo size={36} />
           <div className="ps-acciones">
-            <a className="ps-btn" href={'/' + location.search}>← Volver al mapa</a>
+            <a className="ps-btn" href={'/mapa' + location.search}>← Volver al mapa</a>
             <button className="ps-btn" onClick={() => window.print()}>Imprimir / PDF</button>
             <button className="ps-btn ps-btn-copiar" onClick={copiar}>{copiado ? 'Copiado ✓' : 'Copiar texto para dictar'}</button>
           </div>

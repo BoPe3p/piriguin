@@ -14,7 +14,7 @@ import Intro from './Intro.tsx'
 import { CALETA } from './geo.ts'
 
 // /bienvenida: globo encima del mapa ya montado; al terminar, fundido y vuelo a la caleta.
-// '/' sigue abriendo el mapa directo (para trabajar y como plan B en la demo).
+// '/' abre la bienvenida (entrada pública); '/mapa' abre el mapa directo (para trabajar y plan B en la demo).
 function Bienvenida() {
   const [fin, setFin] = useState(false)
   return (
@@ -25,10 +25,10 @@ function Bienvenida() {
   )
 }
 
-// ponytail: rutas a mano (/sar/:id y /bienvenida), sin librería de rutas
+// ponytail: rutas a mano (/sar/:id, /mapa y el resto = bienvenida), sin librería de rutas
 const ruta = location.pathname
 const sar = ruta.match(/^\/sar\/(\d+)/)
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>{sar ? <Sar id={Number(sar[1])} /> : ruta.startsWith('/bienvenida') ? <Bienvenida /> : <App />}</StrictMode>,
+  <StrictMode>{sar ? <Sar id={Number(sar[1])} /> : ruta.startsWith('/mapa') ? <App /> : <Bienvenida />}</StrictMode>,
 )

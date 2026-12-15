@@ -132,8 +132,6 @@ p { margin: 0; }
 @keyframes parpadeo { 50% { fill-opacity: .15; stroke-opacity: .15; } }
 .pulso-ok { animation: pulso-ok 1s ease-out 3; }
 @keyframes pulso-ok { 50% { stroke-width: 16px; stroke-opacity: .35; } }
-.zona-saliendo { animation: zona-sale 1.5s ease-out forwards; pointer-events: none; }
-@keyframes zona-sale { to { opacity: 0; } }
 
 /* ── Título de la caleta + avisos (arriba a la izquierda, sobre el mapa) ─────────── */
 .titulo-caleta { position: absolute; top: 20px; left: 24px; z-index: 1001; display: grid; gap: 2px; justify-items: start; width: min(640px, calc(100% - 480px)); pointer-events: none; }
@@ -284,6 +282,5 @@ kbd { padding: 1px 6px; border: 1px solid var(--borde); border-bottom-width: 2px
 
 @media (prefers-reduced-motion: reduce) {
   .aviso, .aviso-globo, .ajustes-panel, .pulso-ok, .pulso, .parpadeo { animation: none !important; }
-  .zona-saliendo { animation-duration: .01s; }
   .btn, .btn-icono, .riel-item, .selector-capa button, .pizarra-fila { transition: none; }
 }

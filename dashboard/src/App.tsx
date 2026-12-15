@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Circle, CircleMarker, MapContainer, TileLayer, Tooltip, ZoomControl, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import * as api from './api'
-import type { Deriva, Estado, Evento, Reloj, Viaje, ViajeDetalle } from './api'
+import type { Estado, Evento, Reloj, Viaje, ViajeDetalle } from './api'
 import ZonaBusqueda, { PASO_MS, indicePaso } from './ZonaBusqueda'
 import iconoMarca from './assets/piriguin-icono-oscuro.svg'
 import Icono from './components/Icono'
@@ -109,7 +109,6 @@ export default function App({ inicio = INICIO, volar = false }: { inicio?: Inici
   const [offline, setOffline] = useState(false)
   const [demo, setDemo] = useState(false)
   const [cerradas, setCerradas] = useState<string[]>([]) // franjas verdes cerradas con ✕ ("id|ts")
-  const [derivas, setDerivas] = useState<Record<number, Deriva>>({}) // última zona vista en alerta (para desvanecerla al resolver)
   const [msg, setMsg] = useState('')
   const [todosEventos, setTodosEventos] = useState(false)
   const [capa, setCapa] = useState<TipoCapa>('viento')
@@ -133,8 +132,6 @@ export default function App({ inicio = INICIO, volar = false }: { inicio?: Inici
       const [v, r] = await Promise.all([api.getViajes(), api.getReloj()])
       setViajes(v)
       setReloj(r)
-      const vistas = v.filter((x) => enAlerta(x) && x.deriva?.resultados.length)
-      if (vistas.length) setDerivas((d) => ({ ...d, ...Object.fromEntries(vistas.map((x) => [x.id, x.deriva!])) }))
       // ponytail: un GET de detalle por alerta activa para el aviso a botes cercanos (pocas alertas a la vez)
       Promise.all(v.filter(enAlerta).map((x) => api.getViaje(x.id).then((d) => [x.id, avisoBotes(d)] as const).catch(() => null)))
         .then((rs) => setAvisos(Object.fromEntries(rs.filter((r): r is readonly [number, AvisoBotes] => !!r?.[1]))))
@@ -280,8 +277,7 @@ export default function App({ inicio = INICIO, volar = false }: { inicio?: Inici
               pathOptions={{ color: C.naranjo, weight: 1.5, dashArray: '6 8', fillColor: C.naranjo, fillOpacity: 0.04 }} />
           })}
           {alertas.map((v) => v.deriva && <ZonaBusqueda key={`z${v.id}`} deriva_json={v.deriva} tick={tick} etiqueta={v.id === selId} horas={verHoras} />)}
-          {/* alerta recién resuelta: la zona se desvanece (1,5 s) */}
-          {resueltas.map((v) => derivas[v.id] && <ZonaBusqueda key={`zs${v.id}`} deriva_json={derivas[v.id]} tick={0} saliendo />)}
+          {/* al resolver, la zona roja se va al tiro (el aviso verde queda aparte) */}
           {/* última posición conocida (alertas): punto blanco fijo con la hora, el bote parpadea encima */}
           {alertas.map((v) => (
             <CircleMarker

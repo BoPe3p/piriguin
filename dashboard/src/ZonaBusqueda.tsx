@@ -16,23 +16,22 @@ export const indicePaso = (t: number, n: number) => Math.min(t % (n + PAUSA_PASO
 
 const ROJO = getComputedStyle(document.documentElement).getPropertyValue('--rojo').trim()
 
-/** saliendo: muestra el último paso y se desvanece (alerta recién resuelta) · horas: rotula cada contorno con su hora */
-export default function ZonaBusqueda({ deriva_json, tick, etiqueta = false, saliendo = false, horas = false }: { deriva_json: Deriva | string | null; tick: number; etiqueta?: boolean; saliendo?: boolean; horas?: boolean }) {
+/** horas: rotula cada contorno con su hora */
+export default function ZonaBusqueda({ deriva_json, tick, etiqueta = false, horas = false }: { deriva_json: Deriva | string | null; tick: number; etiqueta?: boolean; horas?: boolean }) {
   const d: Deriva | null = typeof deriva_json === 'string' ? JSON.parse(deriva_json) : deriva_json
   const n = d?.resultados.length ?? 0
   if (!d || n === 0) return null
-  const i = saliendo ? n - 1 : indicePaso(tick, n)
-  const className = saliendo ? 'zona-saliendo' : undefined
+  const i = indicePaso(tick, n)
   const r = d.resultados[i]
 
   return (
     <>
       {/* pasos anteriores: solo el contorno, para que se vea cómo crece */}
       {d.resultados.slice(0, i).map((p) => (
-        <Polygon key={`prev-${p.horas}`} positions={p.poligono_90} pathOptions={{ color: ROJO, weight: 1, dashArray: '4 6', fillOpacity: 0, className }} />
+        <Polygon key={`prev-${p.horas}`} positions={p.poligono_90} pathOptions={{ color: ROJO, weight: 1, dashArray: '4 6', fillOpacity: 0 }} />
       ))}
-      <Polygon key={`90-${r.horas}`} positions={r.poligono_90} pathOptions={{ color: ROJO, weight: 1, fillOpacity: 0.15, className }} />
-      <Polygon key={`50-${r.horas}`} positions={r.poligono_50} pathOptions={{ color: ROJO, weight: 2, fillOpacity: 0.4, className }}>
+      <Polygon key={`90-${r.horas}`} positions={r.poligono_90} pathOptions={{ color: ROJO, weight: 1, fillOpacity: 0.15 }} />
+      <Polygon key={`50-${r.horas}`} positions={r.poligono_50} pathOptions={{ color: ROJO, weight: 2, fillOpacity: 0.4 }}>
         {etiqueta && !horas && <Tooltip permanent direction="center" className="etiqueta">+{r.horas} h</Tooltip>}
       </Polygon>
       {horas && d.resultados.slice(0, i + 1).map((p) => (

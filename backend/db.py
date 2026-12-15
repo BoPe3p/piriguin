@@ -22,7 +22,11 @@ def crear_engine(url: str):
         if url in ("sqlite://", "sqlite:///:memory:"):
             kwargs["poolclass"] = StaticPool  # una sola conexión: la DB en memoria se comparte
         return create_engine(url, **kwargs)
-    return create_engine(url)
+    # Neon/Render entregan "postgres://" o "postgresql://": SQLAlchemy necesita el driver explícito (psycopg 3).
+    for viejo in ("postgres://", "postgresql://"):
+        if url.startswith(viejo):
+            url = "postgresql+psycopg://" + url[len(viejo):]
+    return create_engine(url, pool_pre_ping=True, pool_recycle=300)  # Neon duerme conexiones inactivas
 
 
 engine = crear_engine(config.DATABASE_URL)

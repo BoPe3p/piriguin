@@ -1,0 +1,15 @@
+# Blueprint de Render (plan gratis). La base va en Neon: pegar su cadena de conexión en DATABASE_URL.
+services:
+  - type: web
+    name: piriguin
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false   # cadena de Neon (postgresql://...?sslmode=require)
+      - key: PUBLIC_BASE_URL
+        sync: false   # https://<nombre>.onrender.com
+      - key: DEMO_MODE
+        value: "true"

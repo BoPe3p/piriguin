@@ -30,6 +30,13 @@ curl -F "audio=@/ruta/a/tu/audio.mp3" http://localhost:8000/transcribir
 Reemplaza `/ruta/a/tu/audio.mp3` por la ruta del archivo local. La respuesta contiene el texto
 transcrito en español: `{"texto":"..."}`.
 
+## Deploy (Render + Neon, gratis)
+
+1. Neon: crear proyecto y copiar la cadena de conexión (`postgresql://...?sslmode=require`).
+2. Render: New → Blueprint → este repo (`render.yaml`). Pegar `DATABASE_URL` (Neon) y `PUBLIC_BASE_URL` (`https://<servicio>.onrender.com`).
+3. Que no se duerma (el scheduler vive en el proceso): UptimeRobot o cron-job.org haciendo GET a `/health` cada 5 min.
+4. Webhooks de Twilio / Telegram / ElevenLabs → `PUBLIC_BASE_URL` (ya no hay ngrok). Probar local: `docker build -t piriguin .`
+
 ## Ramas
 Todo va a `dev` (ramas `feat/…`, `fix/…`, `docs/…`); `main` solo la versión final.
 

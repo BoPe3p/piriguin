@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+*.db
+**/node_modules
+dashboard/dist
+docs
+notebooks
+backups
+logs
+__pycache__
+.pytest_cache
+*.mp3
+*.m4a

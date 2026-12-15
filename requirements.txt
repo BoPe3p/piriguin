@@ -13,3 +13,4 @@ scipy
 shapely
 pytest
 tzdata
+psycopg[binary]
